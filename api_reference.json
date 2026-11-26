@@ -1,0 +1,155 @@
+
+{
+  "endpoint": {
+    "name": "Create a New Task",
+    "method": "POST",
+    "path": "/v1/projects/{project_id}/tasks",
+    "description": "Allows an authenticated user to create a new task inside an existing project management project."
+  },
+  "parameters": {
+    "path": [
+      {
+        "name": "project_id",
+        "type": "integer",
+        "required": true,
+        "description": "The unique ID of the project where the task will be created."
+      }
+    ],
+    "query": [],
+    "body": [
+      {
+        "name": "title",
+        "type": "string",
+        "required": true,
+        "description": "The name or title of the task."
+      },
+      {
+        "name": "description",
+        "type": "string",
+        "required": false,
+        "description": "Additional information about the task."
+      },
+      {
+        "name": "assignee_id",
+        "type": "integer",
+        "required": true,
+        "description": "The unique ID of the user assigned to the task."
+      },
+      {
+        "name": "due_date",
+        "type": "string",
+        "format": "YYYY-MM-DD",
+        "required": true,
+        "description": "The deadline for completing the task."
+      },
+      {
+        "name": "priority",
+        "type": "string",
+        "required": true,
+        "allowed_values": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "description": "The priority level of the task."
+      }
+    ]
+  },
+  "headers": {
+    "Authorization": {
+      "required": true,
+      "example": "Bearer YOUR_ACCESS_TOKEN",
+      "description": "Authenticates the user making the API request."
+    },
+    "Content-Type": {
+      "required": true,
+      "example": "application/json",
+      "description": "Specifies that the request body is JSON."
+    },
+    "Accept": {
+      "required": false,
+      "example": "application/json",
+      "description": "Indicates that the client expects a JSON response."
+    }
+  },
+  "request_example": {
+    "title": "Complete Database Assignment",
+    "description": "Finish the SQL exercises and submit the assignment.",
+    "assignee_id": 25,
+    "due_date": "2026-12-15",
+    "priority": "high"
+  },
+  "response_codes": [
+    {
+      "code": 201,
+      "meaning": "Created",
+      "description": "The task was successfully created."
+    },
+    {
+      "code": 400,
+      "meaning": "Bad Request",
+      "description": "The request contains invalid or malformed JSON."
+    },
+    {
+      "code": 401,
+      "meaning": "Unauthorized",
+      "description": "The authentication token is missing or invalid."
+    },
+    {
+      "code": 403,
+      "meaning": "Forbidden",
+      "description": "The user does not have permission to create tasks in this project."
+    },
+    {
+      "code": 404,
+      "meaning": "Not Found",
+      "description": "The specified project or assignee does not exist."
+    },
+    {
+      "code": 409,
+      "meaning": "Conflict",
+      "description": "The request conflicts with an existing resource or project restriction."
+    },
+    {
+      "code": 415,
+      "meaning": "Unsupported Media Type",
+      "description": "The request does not use the required JSON content type."
+    },
+    {
+      "code": 422,
+      "meaning": "Unprocessable Entity",
+      "description": "One or more submitted values are invalid."
+    },
+    {
+      "code": 429,
+      "meaning": "Too Many Requests",
+      "description": "The user has exceeded the API request limit."
+    },
+    {
+      "code": 500,
+      "meaning": "Internal Server Error",
+      "description": "An unexpected server error occurred."
+    },
+    {
+      "code": 503,
+      "meaning": "Service Unavailable",
+      "description": "The API service is temporarily unavailable."
+    }
+  ],
+  "success_response_example": {
+    "success": true,
+    "message": "Task created successfully.",
+    "data": {
+      "id": 501,
+      "project_id": 101,
+      "title": "Complete Database Assignment",
+      "description": "Finish the SQL exercises and submit the assignment.",
+      "assignee_id": 25,
+      "due_date": "2026-12-15",
+      "priority": "high",
+      "status": "pending",
+      "created_at": "2026-11-26T10:30:00Z",
+      "updated_at": "2026-11-26T10:30:00Z"
+    }
+  }
+}
